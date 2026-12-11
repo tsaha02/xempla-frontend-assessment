@@ -188,7 +188,8 @@ export function WorkOrderTrendChart({ data }: { data: DailyWorkOrderCount[] }) {
                 textAnchor="middle"
                 className="db-chart__axis-title"
               >
-                {isCompact ? "Work Orders" : "Number of Work Orders"}
+                {/* The brief's exact wording; it fits even on a 360px phone. */}
+                Number of Work Orders
               </text>
 
               {/* Vertical guide line at the active date */}

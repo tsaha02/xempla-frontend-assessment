@@ -59,7 +59,8 @@ Anything that isn't drawing the screen. All of it is in `src/shared/`, which is 
 | What | Example | File |
 |---|---|---|
 | **Types**: the shape of the data | `WorkOrder`, `WorkOrderStatus` | `types.ts` |
-| **Business rules** | `canApprove`: only Pending work orders can be approved | `logic.ts` |
+| **Business rules** | `canApprove`: only Pending work orders get an Approve button | `logic.ts` |
+| **Validation rules** | The same rule is checked again by the API: `approveWorkOrder` rejects a work order that isn't Pending (for example, if another user already approved it). Both apps rely on that one server-side check. | `api.ts` |
 | **Search and filter** | `filterWorkOrders`: matches the WO number or asset name, ignoring case and extra spaces | `logic.ts` |
 | **API calls** | `fetchWorkOrders`, `approveWorkOrder` | `api.ts` |
 

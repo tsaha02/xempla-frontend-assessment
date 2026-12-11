@@ -1,6 +1,9 @@
 # Xempla: AI-Native Frontend Engineer Assessment
 
 **Candidate:** Tanmoy
+**Live demo:** https://glittery-sawine-96dd5f.netlify.app ([Work Orders](https://glittery-sawine-96dd5f.netlify.app/#work-orders) · [Dashboard](https://glittery-sawine-96dd5f.netlify.app/#dashboard) · [error state](https://glittery-sawine-96dd5f.netlify.app/?mock=error#dashboard))
+**Repository:** https://github.com/tsaha02/xempla-frontend-assessment
+**Mobile:** an Expo app in [`mobile/`](mobile); see [Run the mobile app](#run-the-mobile-app-expo-go)
 **Stack:** React 18 + TypeScript (strict) for web, React Native with Expo for mobile. Vite is only the web dev server. No UI, chart, router or state libraries: the brief names React, TypeScript and React Native, so everything else is plain CSS and SVG.
 
 ## Run the web app
@@ -41,6 +44,47 @@ The mock API has modes, set from the URL or the links in the page footer (on mob
 | `/?mock=empty` | APIs return no data |
 | `/?mock=error` | Every request fails, so you can see the error + "Try again" |
 | `/?mock=save-error` | Data loads, but **Approve** fails |
+
+---
+
+## Requirement coverage
+
+Every line of both briefs, and where it's answered.
+
+### Coverage: Assessment 1
+
+| Brief | Where |
+|---|---|
+| §2 List or table · search by WO number or asset · filter by status · priority and status shown clearly · Approve only for Pending · Approve sets status to Approved · empty search/filter result | Live demo, "1 · Work Orders" tab · `src/web/work-orders/` · [checklist below](#assessment-1-work-order-approval-workflow) |
+| §3 React Native primitives (View, Text, TextInput, Pressable, StyleSheet) | `mobile/work-orders/WorkOrdersScreen.tsx`, `WorkOrderRow.tsx` (runnable in Expo Go) |
+| §3 Navigation to a work-order detail screen | [React Native doc §2](docs/assessment-1-react-native.md) |
+| §3 Shared types, validation rules, API functions, business logic | [React Native doc §3](docs/assessment-1-react-native.md) · `src/shared/work-orders/` (the mobile app imports it directly) |
+| §3 Platform-specific UI and interaction differences | [React Native doc §4](docs/assessment-1-react-native.md) |
+| §4 Debugging: weak types · direct mutation · unused `map` result · same array reference · stale state · no API/loading/error handling · corrected version | [Debugging doc](docs/assessment-1-debugging.md) · the fix is live in `useWorkOrders.ts` |
+
+### Coverage: Assessment 2
+
+| Brief | Where |
+|---|---|
+| §2 KPI cards: Total Assets, Active, Completed, Pending Work Orders, Critical Alerts | Live demo, "2 · Dashboard" tab · `KpiCard.tsx` + `getKpis()` |
+| §2 Line graph, two series (Created, Completed); values exactly as supplied | `WorkOrderTrendChart.tsx` · data in `src/shared/dashboard/mockData.ts`, unchanged |
+| §2 X-axis Date · Y-axis Number of Work Orders · legend · tooltip with the date and both values | Same chart (tooltip works with mouse, touch and arrow keys) |
+| §2 Recent activities with a status filter | `RecentActivities.tsx` |
+| §2 Data loaded from a mock API function | `fetchDashboard()` in `src/shared/dashboard/api.ts` |
+| §2 Loading, error and empty states | Try `?mock=slow`, `?mock=error`, `?mock=empty` (links in the page footer) |
+| §2 Responsive dashboard and graph · how the graph adapts for mobile | Resize the browser or open it on a phone · [React Native doc §4](docs/assessment-2-react-native.md) · the Expo app's chart |
+| §3 React Native components and layout · KPI card or activity row | [React Native doc §1](docs/assessment-2-react-native.md) · `mobile/dashboard/` (both `KpiCard` and `ActivityRow`) |
+| §3 Charting approach or library for React Native, and why | [React Native doc §2](docs/assessment-2-react-native.md) |
+| §3 Sharing API services, types and data transformation | [React Native doc §3](docs/assessment-2-react-native.md) · the mobile app imports `src/shared/dashboard/` |
+| §3 Keeping the chart readable on small screens | [React Native doc §4](docs/assessment-2-react-native.md) |
+| §4 AI review: at least two suggestions classed useful, incorrect, unnecessary or risky, with what I'd accept and why · the four check areas | [AI review doc](docs/assessment-2-ai-review.md): 18 suggestions over two rounds, plus the brief's checklist |
+
+### Coverage: both assessments
+
+| Brief | Where |
+|---|---|
+| React, TypeScript, React Native | Strict TypeScript, no `any`, no extra UI, chart, router or state libraries |
+| Use AI as an engineering assistant; validate and take ownership | [How I built this with AI](#how-i-built-this-with-ai) |
 
 ---
 
@@ -127,7 +171,7 @@ Hand-built SVG (`WorkOrderTrendChart.tsx`), commented step by step:
 
 - Redraws at the **measured container width** (`ResizeObserver`), so text stays sharp and the right size. It doesn't scale like a stretched image.
 - Y-axis uses "nice" round ticks (`chartScale.ts`), always with headroom above the highest point.
-- On narrow screens, x labels are thinned automatically (every 2nd date) and the y title is shortened.
+- On narrow screens, x labels are thinned automatically (every 2nd date). The y-axis title stays "Number of Work Orders", as the brief specifies.
 - Tooltip follows the mouse, a touch drag, **or the keyboard** (focus the chart, then use ← → Home End). It flips at the left/right edges so it's never cut off.
 - Completed is **dashed**, Created is solid, so the chart doesn't rely on colour alone.
 - Screen readers get a summary label, live announcements of the active day, and a hidden data table.
