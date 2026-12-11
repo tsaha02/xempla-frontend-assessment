@@ -1,0 +1,395 @@
+/* Facility dashboard. Plain CSS, all classes prefixed with "db-". */
+
+.db-page {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 32px 20px;
+}
+
+.db-header h1 {
+  margin: 0 0 4px;
+  font-size: 1.6rem;
+}
+
+.db-header p {
+  margin: 0 0 24px;
+  color: var(--text-muted);
+}
+
+/* ---------- KPI cards ---------- */
+
+/* auto-fit: as many 170px+ columns as fit. 5 in a row on desktop,
+   wrapping to fewer columns on smaller screens without media queries. */
+.db-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.db-kpi {
+  padding: 16px 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--kpi-color, #94a3b8);
+  border-radius: 10px;
+}
+
+.db-kpi--neutral { --kpi-color: #94a3b8; }
+.db-kpi--info { --kpi-color: #2563eb; }
+.db-kpi--success { --kpi-color: #16a34a; }
+.db-kpi--warning { --kpi-color: #d97706; }
+.db-kpi--danger { --kpi-color: #dc2626; }
+
+.db-kpi__label {
+  margin: 0 0 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.db-kpi__value {
+  margin: 0;
+  font-size: 1.9rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.db-kpi--danger .db-kpi__value {
+  color: #b91c1c;
+}
+
+/* ---------- Main grid: chart + activities ---------- */
+
+.db-main-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+/* minmax(0, …) above: lets the chart column shrink below its content width,
+   otherwise the SVG could push the grid wider than the screen. */
+
+.db-card {
+  min-width: 0;
+  padding: 18px 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.db-card__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+  margin-bottom: 12px;
+}
+
+.db-card__header h2 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.db-card__subtitle {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* ---------- Chart ---------- */
+
+.db-chart__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  margin: 0 0 8px;
+  padding: 0;
+  list-style: none;
+  font-size: 0.85rem;
+}
+
+.db-chart__legend li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.db-chart__canvas {
+  position: relative; /* the tooltip is positioned inside this box */
+  width: 100%;
+}
+
+.db-chart__svg {
+  display: block;
+  /* Vertical swipes still scroll the page; horizontal swipes move the tooltip. */
+  touch-action: pan-y;
+  cursor: crosshair;
+}
+
+.db-chart__svg:focus-visible {
+  outline: 2px solid var(--primary);
+  border-radius: 6px;
+}
+
+.db-chart__grid {
+  stroke: #eef2f7;
+}
+
+.db-chart__axis {
+  stroke: #cbd5e1;
+}
+
+.db-chart__guide {
+  stroke: #94a3b8;
+  stroke-dasharray: 3 3;
+}
+
+.db-chart__tick {
+  font-size: 12px;
+  fill: var(--text-muted);
+}
+
+.db-chart__axis-title {
+  font-size: 12px;
+  font-weight: 600;
+  fill: var(--text-muted);
+}
+
+/* ---------- Tooltip ---------- */
+
+.db-tooltip {
+  position: absolute;
+  z-index: 1;
+  min-width: 190px;
+  padding: 10px 12px;
+  background: #0f172a;
+  color: #f8fafc;
+  border-radius: 8px;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.2);
+  font-size: 0.82rem;
+  pointer-events: none; /* never block the mouse from reaching the chart */
+}
+
+/* Position = translate(--tx, --ty) from the point.
+   Above the point (default): centred, or anchored left/right near the edges. */
+.db-tooltip { transform: translate(var(--tx), var(--ty)); }
+.db-tooltip--above { --ty: calc(-100% - 12px); }
+.db-tooltip--center { --tx: -50%; }
+.db-tooltip--start { --tx: -12px; }
+.db-tooltip--end { --tx: calc(-100% + 12px); }
+
+/* No room above (a point near the top): beside the point instead. */
+.db-tooltip--side-right { --tx: 14px; --ty: -50%; }
+.db-tooltip--side-left { --tx: calc(-100% - 14px); --ty: -50%; }
+
+.db-tooltip p {
+  margin: 0;
+}
+
+.db-tooltip__date {
+  margin-bottom: 6px !important;
+  font-weight: 700;
+}
+
+.db-tooltip__row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  line-height: 1.6;
+  white-space: nowrap; /* "Completed Work Orders" stays on one line */
+}
+
+.db-tooltip__row strong {
+  margin-left: auto;
+  padding-left: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.db-tooltip__swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+}
+
+/* ---------- Activities ---------- */
+
+.db-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.db-filter__chip {
+  padding: 5px 12px;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.db-filter__chip:hover {
+  background: var(--surface-muted);
+}
+
+.db-filter__chip[aria-pressed="true"] {
+  color: #fff;
+  background: var(--primary);
+  border-color: var(--primary);
+}
+
+.db-filter__count {
+  margin-left: 2px;
+  opacity: 0.75;
+}
+
+.db-activity-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.db-activity {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px solid var(--border);
+}
+
+.db-activity__title {
+  margin: 0 0 2px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.db-activity__date {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.db-status {
+  flex-shrink: 0;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.db-status--open { background: #dbeafe; color: #1e40af; }
+.db-status--pending { background: #fef3c7; color: #92400e; }
+.db-status--completed { background: #dcfce7; color: #166534; }
+
+/* ---------- States ---------- */
+
+.db-empty {
+  margin: 0;
+  padding: 32px 12px;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.db-empty p {
+  margin: 0 0 8px;
+}
+
+.db-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 48px 16px;
+  text-align: center;
+  background: var(--surface);
+  border: 1px dashed var(--border);
+  border-radius: 10px;
+}
+
+.db-state p {
+  margin: 0;
+}
+
+.db-state--error {
+  color: #991b1b;
+  border-color: #fca5a5;
+}
+
+.db-button {
+  height: 36px;
+  padding: 0 16px;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #fff;
+  background: var(--primary);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.db-button:hover {
+  background: var(--primary-hover);
+}
+
+.db-link-button {
+  font: inherit;
+  font-weight: 600;
+  color: var(--primary);
+  background: none;
+  border: none;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* Loading placeholders with a soft pulse. */
+.db-skeleton {
+  background: #e2e8f0;
+  border-radius: 10px;
+  animation: db-pulse 1.4s ease-in-out infinite;
+}
+
+.db-skeleton--kpi { height: 96px; }
+.db-skeleton--chart { height: 340px; }
+
+@keyframes db-pulse {
+  50% { opacity: 0.5; }
+}
+
+/* Respect the OS "reduce motion" setting. */
+@media (prefers-reduced-motion: reduce) {
+  .db-skeleton { animation: none; }
+}
+
+/* ---------- Tablet and below: stack chart and activities ---------- */
+
+@media (max-width: 900px) {
+  .db-main-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .db-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .db-kpi {
+    padding: 12px 14px;
+  }
+
+  .db-kpi__value {
+    font-size: 1.5rem;
+  }
+
+  .db-card {
+    padding: 14px;
+  }
+}

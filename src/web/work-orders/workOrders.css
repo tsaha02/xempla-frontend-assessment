@@ -1,0 +1,274 @@
+/* Work Orders screen. Plain CSS, all classes prefixed with "wo-" to avoid clashes. */
+
+.wo-page {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 32px 20px;
+}
+
+.wo-header h1 {
+  margin: 0 0 4px;
+  font-size: 1.6rem;
+}
+
+.wo-header p {
+  margin: 0 0 24px;
+  color: var(--text-muted);
+}
+
+/* ---------- Filters ---------- */
+
+.wo-filters {
+  display: grid;
+  grid-template-columns: 1fr 200px;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.wo-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.wo-field input,
+.wo-field select {
+  height: 40px;
+  padding: 0 12px;
+  font: inherit;
+  font-weight: 400;
+  font-size: 0.95rem;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.wo-field input:focus,
+.wo-field select:focus {
+  outline: 2px solid var(--primary);
+  outline-offset: 1px;
+}
+
+/* ---------- Table ---------- */
+
+.wo-count {
+  margin: 0 0 8px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.wo-table-wrapper {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.wo-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.wo-table th,
+.wo-table td {
+  padding: 14px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+.wo-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.wo-table th {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  background: var(--surface-muted);
+}
+
+.wo-number {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.wo-actions {
+  text-align: right;
+  width: 130px;
+}
+
+/* ---------- Badges ---------- */
+
+.wo-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.wo-badge--status-pending { background: #fef3c7; color: #92400e; }
+.wo-badge--status-approved { background: #dbeafe; color: #1e40af; }
+.wo-badge--status-completed { background: #dcfce7; color: #166534; }
+
+.wo-badge--priority-low { background: #f1f5f9; color: #475569; }
+.wo-badge--priority-medium { background: #e0f2fe; color: #075985; }
+.wo-badge--priority-high { background: #ffedd5; color: #9a3412; }
+.wo-badge--priority-critical { background: #fee2e2; color: #991b1b; }
+
+/* ---------- Buttons ---------- */
+
+.wo-button {
+  height: 34px;
+  padding: 0 16px;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #fff;
+  background: var(--primary);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.wo-button:hover:not(:disabled) {
+  background: var(--primary-hover);
+}
+
+.wo-button:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.wo-button--secondary {
+  color: var(--primary);
+  background: transparent;
+  border: 1px solid var(--primary);
+}
+
+.wo-button--secondary:hover:not(:disabled) {
+  color: #fff;
+}
+
+.wo-link-button {
+  font: inherit;
+  font-weight: 600;
+  color: inherit;
+  background: none;
+  border: none;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* ---------- Loading / empty / error states ---------- */
+
+.wo-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 48px 16px;
+  text-align: center;
+  color: var(--text-muted);
+  background: var(--surface);
+  border: 1px dashed var(--border);
+  border-radius: 10px;
+}
+
+.wo-state p {
+  margin: 0;
+}
+
+.wo-state--error {
+  color: #991b1b;
+  border-color: #fca5a5;
+}
+
+.wo-alert {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  margin-bottom: 16px;
+  border-radius: 8px;
+}
+
+.wo-alert--error {
+  color: #991b1b;
+  background: #fee2e2;
+}
+
+.wo-alert--success {
+  color: #166534;
+  background: #dcfce7;
+}
+
+.wo-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- Small screens: table rows become cards ---------- */
+
+@media (max-width: 640px) {
+  .wo-filters {
+    grid-template-columns: 1fr;
+  }
+
+  .wo-table thead {
+    display: none;
+  }
+
+  .wo-table,
+  .wo-table tbody,
+  .wo-table tr,
+  .wo-table td {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .wo-table tr {
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .wo-table td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 6px 16px;
+    border-bottom: none;
+    /* Long asset names wrap instead of pushing the layout wider than the screen. */
+    text-align: right;
+    overflow-wrap: anywhere;
+  }
+
+  /* Show the column name next to each value, taken from data-label. */
+  .wo-table td[data-label]::before {
+    content: attr(data-label);
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+  /* "td.wo-actions" so it is more specific than ".wo-table td" above. */
+  .wo-table td.wo-actions {
+    justify-content: flex-end;
+  }
+
+  /* Rows without an Approve button have an empty actions cell: hide it. */
+  .wo-table td.wo-actions:empty {
+    display: none;
+  }
+}

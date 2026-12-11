@@ -1,0 +1,8 @@
+# Netlify deploys only the web app (repo root). The Expo app in mobile/ is
+# run with Expo Go and is not part of this build.
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "20"
