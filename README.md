@@ -158,13 +158,11 @@ The brief says: *"Use AI as an engineering assistant; validate and take ownershi
 6. **Test by hand.** I tested on web and on my phone.
 7. **Repeat** for each feature or fix.
 
-**Examples of where I changed the plan:**
-- **State management:** I raised Redux Toolkit, weighed it against local state and hooks, and dropped it, because all state here is screen-local.
-- **Quality:** a working first version wasn't the finish line. I added a dedicated step to find commonly missed bugs and edge cases, then a second, independent AI review of the finished code, and I chose which findings to accept and which to reject.
-- **React Native:** the brief asks for one small component. I extended the plan to a runnable **Expo app** that reuses the web app's hooks and logic, so reviewers can try it on a phone.
-- **Packaging:** I chose one project with shared code over two separate submissions, and a zip + GitHub + live Netlify link for delivery.
-- **Scope:** I kept unit tests and extra libraries out of this submission to stay focused on the brief.
-- **Docs:** I had the written answers rewritten in plain language.
+**Key decisions, and why:**
+- **Only the brief's technologies.** I set this as a hard rule: React, TypeScript, React Native, nothing else. So the line chart is drawn in SVG, with its maths in shared functions that the phone chart reuses. In production I'd swap in a library like Recharts; the trade-off is written up in the review doc.
+- **No Redux.** I questioned whether this needed Redux Toolkit. Every piece of state belongs to a single screen, so local state plus two custom hooks is simpler and easier to follow. Because the API layer is already separate, moving to RTK Query later would be a small change.
+- **"It works" isn't "done".** After the first working version, I asked for a dedicated hunt for commonly missed edge cases. That caught real bugs, such as dates showing a day early for US users and a double-click sending two approvals. I then had an independent second review run on the finished code. It found 4 more bugs the first pass missed, and I decided which suggestions to accept and which to reject.
+- **Prove the code sharing, don't just describe it.** The brief asks for one small React Native component. I went further: a runnable Expo app that imports the web app's actual hooks, rules and API. Only the screens are rewritten, so the "share logic, rewrite views" claim in the docs is demonstrated, not theoretical.
 
 The architecture, the trade-offs and the final calls are mine. The AI's speed let me spend my time on planning, decisions, edge cases and testing instead of typing.
 
@@ -197,7 +195,23 @@ Full detail of each AI suggestion and my decision: [`docs/assessment-2-ai-review
 
 ## What I'd add with more time
 
-- Unit tests for the pure functions in `shared/` (filtering, date formatting, y-scale), and component tests for approve and the chart tooltip
-- Runtime validation of API responses at the boundary
-- TanStack Query for caching and background refresh once there's a real backend
-- Confirmation step before approving
+Kept out of this submission on purpose, to stay within the brief. This is the order I'd take them in:
+
+**Quality**
+- **Unit tests** for the pure functions in `shared/` (filtering, date formatting, y-axis scale, the chart's gap handling), and **component tests** for approving and the chart tooltip.
+- **End-to-end tests** (Playwright) for the main flows, plus **CI** (GitHub Actions) that runs the type-check, tests and build on every push.
+
+**UI at scale**
+- **A design system / component library**, for example Tailwind CSS with shadcn/ui on web. This screen is small enough for plain CSS, but across a multi-module product, shared components and design tokens (colours, spacing, type) keep every screen consistent and faster to build. The same tokens can drive the React Native styles.
+- **A chart library** (Recharts on web, Victory Native on mobile) once there are several charts, replacing the hand-built SVG.
+- **Dark mode**, using those tokens.
+
+**Data**
+- **TanStack Query** (or RTK Query) for caching, background refresh and retries once there's a real backend.
+- **Runtime validation** of API responses (e.g. Zod), so bad data is caught where it enters the app.
+- If a reload fails, **keep showing the last good data** with an error banner, instead of replacing the screen.
+- **Pagination or virtualised rows** for long work-order lists.
+
+**Mobile**
+- **React Navigation** with a work-order detail screen and deep links (the design is in the React Native doc).
+- A confirmation step before approving **on web too** (mobile already asks).
